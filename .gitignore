@@ -1,0 +1,76 @@
+# ============================================
+#  IGNORAR ARCHIVOS DE COMPILACIÓN Y BUILD
+# ============================================
+/target/
+/out/
+/bin/
+
+# Reportes de Jacoco
+jacoco.exec
+*.exec
+*.ec
+
+# Surefire Reports
+/surefire-reports/
+/test-output/
+
+# ============================================
+#  ARCHIVOS TEMPORALES DEL SISTEMA
+# ============================================
+*.log
+*.tmp
+*.swp
+*.swo
+
+# ============================================
+#  CONFIGURACIÓN DEL IDE (GENERADA AUTOMÁTICAMENTE)
+# ============================================
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# IntelliJ / IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.project
+.classpath
+.cproject
+.settings/
+
+# NetBeans
+/nbproject/private/
+/build/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ============================================
+#  ARCHIVOS DEL SISTEMA OPERATIVO
+# ============================================
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# ============================================
+#  ARCHIVOS DE ENTORNOS VIRTUALES O MISCELÁNEOS
+# ============================================
+*.env
+*.properties.local
+
+# ============================================
+#  BACKUPS
+# ============================================
+*.bak
+*.old
+*.orig

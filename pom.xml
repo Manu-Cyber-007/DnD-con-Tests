@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- ====================================================== -->
+    <!--  METADATOS DEL PROYECTO                                -->
+    <!-- ====================================================== -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.DnDProbar</groupId>
+    <artifactId>dnd</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <name>DungeonsAndDebuggers</name>
+
+    <!-- ====================================================== -->
+    <!--  CONFIGURACIONES GLOBALES                              -->
+    <!-- ====================================================== -->
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Java 21 -->
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+
+        <!-- Libraries -->
+        <junit.jupiter.version>5.10.2</junit.jupiter.version>
+        <jacoco.version>0.8.11</jacoco.version>
+    </properties>
+
+    <!-- ====================================================== -->
+    <!--  DEPENDENCIAS                                          -->
+    <!-- ====================================================== -->
+    <dependencies>
+
+        <!-- JUnit Jupiter (API + Engine) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUnit Platform Suite -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <version>1.10.2</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ====================================================== -->
+    <!--  PLUGINS DE COMPILACIÓN Y TEST                         -->
+    <!-- ====================================================== -->
+    <build>
+        <plugins>
+
+            <!-- COMPILADOR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.1</version>
+                <configuration>
+                    <release>21</release>
+                </configuration>
+            </plugin>
+
+            <!-- SUREFIRE (ejecución de tests) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+
+                <configuration>
+                    <useModulePath>false</useModulePath>
+
+                    <!-- Reportes -->
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+
+                    <!-- Paralelismo -->
+                    <parallel>methods</parallel>
+                    <threadCount>4</threadCount>
+
+                    <!-- Filtrado por tags -->
+                    <groups>${testGroups}</groups>
+                    <excludedGroups>${excludedTestGroups}</excludedGroups>
+                </configuration>
+            </plugin>
+
+            <!-- JACOCO (cobertura de código) -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+
+                <executions>
+
+                    <!-- Inyectar agente -->
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+
+                    <!-- Generar reportes -->
+                    <execution>
+                        <id>jacoco-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+
+    <!-- ====================================================== -->
+    <!--  PERFILES DE EJECUCIÓN POR TAGS                        -->
+    <!-- ====================================================== -->
+    <profiles>
+
+        <!-- SMOKE -->
+        <profile>
+            <id>smoke</id>
+            <properties><testGroups>smoke</testGroups></properties>
+        </profile>
+
+        <!-- CRITICAL -->
+        <profile>
+            <id>critical</id>
+            <properties><testGroups>critical</testGroups></properties>
+        </profile>
+
+        <!-- REGRESSION -->
+        <profile>
+            <id>regression</id>
+            <properties><testGroups>regression</testGroups></properties>
+        </profile>
+
+        <!-- MODEL -->
+        <profile>
+            <id>model</id>
+            <properties><testGroups>model</testGroups></properties>
+        </profile>
+
+        <!-- FLOW -->
+        <profile>
+            <id>flow</id>
+            <properties><testGroups>flow</testGroups></properties>
+        </profile>
+
+        <!-- FULL SUITE -->
+        <profile>
+            <id>full</id>
+            <properties>
+                <testGroups></testGroups>
+                <excludedTestGroups></excludedTestGroups>
+            </properties>
+        </profile>
+
+    </profiles>
+
+</project>
